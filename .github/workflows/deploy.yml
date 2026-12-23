@@ -17,7 +17,7 @@ jobs:
                 host: ${{secrets.SSH_HOST}}    
                 username: ubuntu
                 key: ${{secrets.SSH_KEY}}
-                  # above steps are initial steps 
+                  # above steps are initial steps
                 script: |
                     cd ~/Level-05
                     git pull
