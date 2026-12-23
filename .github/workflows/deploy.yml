@@ -1,0 +1,27 @@
+name: deploy to EC2
+on:
+    push:
+        branches: 
+        - main
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name : checkout code
+              uses: actions/checkout@v7
+            - name: deploy via ssh
+              uses: appleboy/ssh-action@v1  
+              with: 
+                host: ${{secrets.SSH_HOST}}    
+                username: ubuntu
+                key: ${{secrets.SSH_KEY}}
+                  # above steps are initial steps 
+                script: |
+                    cd ~/Level-05
+                    git pull
+                    sudo docker compose down 
+                    sudo doker compose up -d --build
+
+
